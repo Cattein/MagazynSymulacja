@@ -14,6 +14,8 @@ namespace MagazynSymulacja
         private List<Zlecenie> dostawyWDrodze = new List<Zlecenie>();
         //dostawy, które dotarły do magazynu
         private Queue<Zlecenie> przybyleDostawy = new Queue<Zlecenie>();
+        //zamowienie dla robotów
+        private Queue<Zlecenie> zamowienia = new Queue<Zlecenie>();
 
 
         public void DodajProdukt(string nazwa, int ilosc)
@@ -65,7 +67,7 @@ namespace MagazynSymulacja
             }
         }
 
-        // pobiera dostawę z kolejki
+        // pobiera dostawę z kolejki ? = zwraca albo dostawę, albo wartość null, jeśli kolejka jest pusta.
         public Zlecenie? PobierzDostawe()
         {
             if (przybyleDostawy.Count > 0)
@@ -82,6 +84,27 @@ namespace MagazynSymulacja
             stany[produkt] = GetStan(produkt) + ilosc;
         }
 
+        // dodaje zamówienie do kolejki
+        public void ZlozZamowienie(Zlecenie zamowienie)
+        {
+            zamowienia.Enqueue(zamowienie);
+        }
+
+        // pobiera pierwsze zamówienie z kolejki
+        public Zlecenie? PobierzZamowienie()
+        {
+            if (zamowienia.Count > 0)
+            {
+                return zamowienia.Dequeue();//jednocześnie usuwa zamówienie stamtąd
+            }
+            return null;
+        }
+
+        // dodaje ponownie zamówienie do kolejki(jeśli robot nie zdołał zrealizować zamówienia)
+        public void ZwrocZamowienie(Zlecenie zamowienie)
+        {
+            zamowienia.Enqueue(zamowienie);
+        }
 
     }
 }
