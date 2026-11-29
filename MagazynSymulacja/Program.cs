@@ -4,12 +4,34 @@
     {
         static void Main(string[] args)
         {
-            Zlecenie a = new Zlecenie("Laptop", 3);
-            Zlecenie b = new Zlecenie("Monitor", 10);
+            Magazyn magazyn = new Magazyn();
+            magazyn.DodajProdukt("Laptop", 10);
+            magazyn.DodajProdukt("Monitor", 5);
 
-            Console.WriteLine($"{a.GetIlosc()} x {a.GetProdukt()}");
-            Console.WriteLine($"{b.GetIlosc()} x {b.GetProdukt()}");
+            Zlecenie z1 = new Zlecenie("Laptop", 3);
+            Zlecenie z2 = new Zlecenie("Monitor", 8);
 
+            Console.WriteLine("Laptopy na stanie: " + magazyn.GetStan("Laptop"));
+
+            if (magazyn.Wydaj(z1.GetProdukt(), z1.GetIlosc()))
+            {
+                Console.WriteLine("Zrealizowano: " + z1);
+            }
+            else
+            {
+                Console.WriteLine("Brak towaru: " + z1);
+            }
+
+            if (magazyn.Wydaj(z2.GetProdukt(), z2.GetIlosc()))
+            {
+                Console.WriteLine("Zrealizowano: " + z2);
+            }
+            else
+            {
+                Console.WriteLine("Brak towaru: " + z2);
+            }
+
+            Console.WriteLine("Laptopy po zamówieniach: " + magazyn.GetStan("Laptop"));
         }
     }
 }
