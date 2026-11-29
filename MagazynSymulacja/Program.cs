@@ -7,8 +7,8 @@
             Zlecenie a = new Zlecenie("Laptop", 3);
             Zlecenie b = new Zlecenie("Monitor", 10);
 
-            Console.WriteLine(a.ilosc + " x " + a.produkt);
-            Console.WriteLine(b.ilosc + " x " + b.produkt);
+            Console.WriteLine($"{a.GetIlosc()} x {a.GetProdukt()}");
+            Console.WriteLine($"{b.GetIlosc()} x {b.GetProdukt()}");
 
         }
     }
