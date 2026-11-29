@@ -21,6 +21,7 @@ namespace MagazynSymulacja
                 return GetId() + ": brak dostaw do rozładunku";
             }
 
+            // dodaje produkty do magazynu
             magazyn.Przyjmij(dostawa.GetProdukt(), dostawa.GetIlosc());
             return GetId() + ": rozładował dostawę: " + dostawa;
         }

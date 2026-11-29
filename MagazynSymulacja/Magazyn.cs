@@ -48,8 +48,11 @@ namespace MagazynSymulacja
 
 
         // aktualizuje dostawy podczas każdej tury
-        public void AktualizujDostawy()
+        public List<string> AktualizujDostawy()
         {
+            // tworzy listę komunikatów do CW
+            List<string> logi = new List<string>();
+
             // sprawdza dostawy od końca listy
             for (int i = dostawyWDrodze.Count - 1; i >= 0; i--)
             {
@@ -62,9 +65,11 @@ namespace MagazynSymulacja
                     // przenosi dostawę do kolejki przybyłych
                     dostawyWDrodze.RemoveAt(i);
                     przybyleDostawy.Enqueue(dostawa);
-
+                    logi.Add("Ciężarówka przyjechała na rampę: " + dostawa);
                 }
             }
+            return logi;
+
         }
 
         // pobiera dostawę z kolejki ? = zwraca albo dostawę, albo wartość null, jeśli kolejka jest pusta.

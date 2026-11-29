@@ -5,28 +5,36 @@
         static void Main(string[] args)
         {
             Magazyn magazyn = new Magazyn();
-            magazyn.DodajProdukt("Laptop", 10);
+            magazyn.DodajProdukt("Laptop", 5);
             magazyn.DodajProdukt("Monitor", 5);
 
-            Zlecenie z1 = new Zlecenie("Laptop", 3);
-            Zlecenie z2 = new Zlecenie("Monitor", 8);
+            magazyn.ZlozZamowienie(new Zlecenie("Laptop", 3));
+            magazyn.ZlozZamowienie(new Zlecenie("Monitor", 8));
+            magazyn.ZlozZamowienie(new Zlecenie("Laptop", 4));
             magazyn.ZamowDostawe(new Zlecenie("Monitor", 30, 2));
 
+            List<Robot> roboty = new List<Robot>();
+            roboty.Add(new RobotKompletujacy());
+            roboty.Add(new RobotKompletujacy());
+            roboty.Add(new RobotUzupelniajacy());
+
+            Console.WriteLine("Liczba robotów: " + Robot.GetLiczbaRobotow());
 
             for (int tura = 1; tura <= 3; tura++)
             {
                 Console.WriteLine("--- Tura " + tura + " ---");
 
-                magazyn.AktualizujDostawy();
-               
-                Zlecenie? dostawa = magazyn.PobierzDostawe();
-                if (dostawa != null)
+                foreach (string log in magazyn.AktualizujDostawy())
                 {
-                    magazyn.Przyjmij(dostawa.GetProdukt(), dostawa.GetIlosc());
-                    Console.WriteLine("Rozładowano: " + dostawa);
+                    Console.WriteLine(log);
                 }
 
-                Console.WriteLine("Monitory na stanie: " + magazyn.GetStan("Monitor"));
+                foreach (Robot robot in roboty)
+                {
+                    Console.WriteLine(robot.Tura(magazyn));
+                }
+
+                Console.WriteLine("Stan: Laptop " + magazyn.GetStan("Laptop") + ", Monitor " + magazyn.GetStan("Monitor"));
             }
         }
     }
