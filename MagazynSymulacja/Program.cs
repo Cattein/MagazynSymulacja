@@ -10,28 +10,24 @@
 
             Zlecenie z1 = new Zlecenie("Laptop", 3);
             Zlecenie z2 = new Zlecenie("Monitor", 8);
+            magazyn.ZamowDostawe(new Zlecenie("Monitor", 30, 2));
 
-            Console.WriteLine("Laptopy na stanie: " + magazyn.GetStan("Laptop"));
 
-            if (magazyn.Wydaj(z1.GetProdukt(), z1.GetIlosc()))
+            for (int tura = 1; tura <= 3; tura++)
             {
-                Console.WriteLine("Zrealizowano: " + z1);
-            }
-            else
-            {
-                Console.WriteLine("Brak towaru: " + z1);
-            }
+                Console.WriteLine("--- Tura " + tura + " ---");
 
-            if (magazyn.Wydaj(z2.GetProdukt(), z2.GetIlosc()))
-            {
-                Console.WriteLine("Zrealizowano: " + z2);
-            }
-            else
-            {
-                Console.WriteLine("Brak towaru: " + z2);
-            }
+                magazyn.AktualizujDostawy();
+               
+                Zlecenie? dostawa = magazyn.PobierzDostawe();
+                if (dostawa != null)
+                {
+                    magazyn.Przyjmij(dostawa.GetProdukt(), dostawa.GetIlosc());
+                    Console.WriteLine("Rozładowano: " + dostawa);
+                }
 
-            Console.WriteLine("Laptopy po zamówieniach: " + magazyn.GetStan("Laptop"));
+                Console.WriteLine("Monitory na stanie: " + magazyn.GetStan("Monitor"));
+            }
         }
     }
 }

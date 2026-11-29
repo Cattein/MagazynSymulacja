@@ -60,6 +60,19 @@ namespace MagazynSymulacja
         {
             turDoPrzyjazdu = nowaWartosc;
         }
+        public bool CzyPrzyjechalo()
+        {
+            return turDoPrzyjazdu <= 0;
+        }
+
+        public void OdliczTure()
+        {
+            if (turDoPrzyjazdu > 0)
+            {
+                turDoPrzyjazdu--;
+            }
+        }
+
         //dla CW
         public override string ToString()
         {
