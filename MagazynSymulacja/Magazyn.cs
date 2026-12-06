@@ -127,5 +127,20 @@ namespace MagazynSymulacja
             odrzucone++;
         }
 
+
+        // raport stanu magazynu do konsoli
+        public string Raport()
+        {
+            List<string> linie = new List<string>();
+            foreach (KeyValuePair<string, int> para in stany)
+            {
+                linie.Add("  " + para.Key.PadRight(12) + " "  + " " + para.Value + " szt.");
+            }
+            linie.Add("  Zamówienia w kolejce: " + zamowienia.Count
+                + ", dostawy na rampie: " + przybyleDostawy.Count
+                + ", w drodze: " + dostawyWDrodze.Count);
+            return string.Join(Environment.NewLine, linie);
+        }
+
     }
 }
