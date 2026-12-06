@@ -4,7 +4,7 @@ using System.Text;
 
 namespace MagazynSymulacja
 {
-    internal class RobotUzupelniajacy : Robot
+    public class RobotUzupelniajacy : Robot
     {
         public RobotUzupelniajacy() : base("ETA")
         {
