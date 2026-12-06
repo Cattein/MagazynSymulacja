@@ -2,39 +2,70 @@
 {
     public class Program
     {
+        private const int LiczbaTur = 10;
+        private static readonly string[] NazwyProduktow = { "Laptop", "Monitor", "Klawiatura", "Mysz" };
+
         static void Main(string[] args)
         {
+            // żeby w konsoli były polskie litery
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+
             Magazyn magazyn = new Magazyn();
-            magazyn.DodajProdukt("Laptop", 5);
-            magazyn.DodajProdukt("Monitor", 5);
+            foreach (string nazwa in NazwyProduktow)
+            {
+                magazyn.DodajProdukt(nazwa, 25);
+            }
 
-            magazyn.ZlozZamowienie(new Zlecenie("Laptop", 3));
-            magazyn.ZlozZamowienie(new Zlecenie("Monitor", 8));
-            magazyn.ZlozZamowienie(new Zlecenie("Laptop", 4));
-            magazyn.ZamowDostawe(new Zlecenie("Monitor", 30, 2));
-
+            // polimorfizm: lista typu bazowego, w środku różne roboty
             List<Robot> roboty = new List<Robot>();
             roboty.Add(new RobotKompletujacy());
             roboty.Add(new RobotKompletujacy());
             roboty.Add(new RobotUzupelniajacy());
 
-            Console.WriteLine("Liczba robotów: " + Robot.GetLiczbaRobotow());
+            Console.WriteLine("=== SYMULACJA AUTOMATYCZNEGO MAGAZYNU ===");
+            Console.WriteLine("Liczba robotów: " + Robot.GetLiczbaRobotow() + ", liczba tur: " + LiczbaTur);
+            Console.WriteLine();
 
-            for (int tura = 1; tura <= 3; tura++)
+            for (int tura = 1; tura <= LiczbaTur; tura++)
             {
                 Console.WriteLine("--- Tura " + tura + " ---");
 
+                GenerujZamowienia(magazyn);
+
                 foreach (string log in magazyn.AktualizujDostawy())
                 {
-                    Console.WriteLine(log);
+                    Console.WriteLine("  [rampa] " + log);
                 }
 
                 foreach (Robot robot in roboty)
                 {
-                    Console.WriteLine(robot.Tura(magazyn));
+                    Console.WriteLine("  " + robot.Tura(magazyn));
                 }
 
-                Console.WriteLine("Stan: Laptop " + magazyn.GetStan("Laptop") + ", Monitor " + magazyn.GetStan("Monitor"));
+                Console.WriteLine("Magazyn:");
+                Console.WriteLine(magazyn.Raport());
+                Console.WriteLine();
+
+                Thread.Sleep(400);
+            }
+
+            Console.WriteLine("=== PODSUMOWANIE ===");
+            Console.WriteLine("Zrealizowane zamówienia: " + Magazyn.GetZrealizowane());
+            Console.WriteLine("Odrzucone zamówienia:    " + Magazyn.GetOdrzucone());
+        }
+
+        // losowe zamówienia klientów w każdej turze
+        private static void GenerujZamowienia(Magazyn magazyn)
+        {
+            int ile = Narzedzia.Rng.Next(0, 4);   // 0-3 zamówienia na turę
+
+            for (int i = 0; i < ile; i++)
+            {
+                string produkt = NazwyProduktow[Narzedzia.Rng.Next(NazwyProduktow.Length)];
+                int ilosc = Narzedzia.Rng.Next(1, 7);   // 1-6 sztuk
+                Zlecenie zamowienie = new Zlecenie(produkt, ilosc);
+                magazyn.ZlozZamowienie(zamowienie);
+                Console.WriteLine("  [klient] nowe zamówienie: " + zamowienie);
             }
         }
     }
