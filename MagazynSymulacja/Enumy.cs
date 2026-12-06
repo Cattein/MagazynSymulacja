@@ -4,7 +4,15 @@ using System.Text;
 
 namespace MagazynSymulacja
 {
-    internal class Enumy
+    public enum StatusZlecenia
     {
+        Oczekuje,
+        Zrealizowane,
+        Odrzucone
+    }
+    public enum StanRobota
+    {
+        Sprawny,
+        Zepsuty
     }
 }

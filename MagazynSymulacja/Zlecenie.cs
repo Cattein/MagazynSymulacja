@@ -36,7 +36,8 @@ namespace MagazynSymulacja
         public int GetProby(){ return proby; }
 
         public void ZwiekszProby(){proby++; }
-
+        public StatusZlecenia GetStatus() { return status; }
+        public void SetStatus(StatusZlecenia nowyStatus) { status = nowyStatus; }
 
         public string GetProdukt() { return produkt; }
         public int GetIlosc() { return ilosc; }
