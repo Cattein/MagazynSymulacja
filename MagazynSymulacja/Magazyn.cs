@@ -1,13 +1,13 @@
-﻿using System.Reflection.Metadata;
-
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace MagazynSymulacja
 {
+
     public class Magazyn
     {
+
         //słownik - możemy wyszukać liczbę laptopów według nazwy stany["Laptop"]
         private Dictionary<string, int> stany = new Dictionary<string, int>();
         // dostawy które są jeszcze w drodze
@@ -17,11 +17,18 @@ namespace MagazynSymulacja
         //zamowienie dla robotów
         private Queue<Zlecenie> zamowienia = new Queue<Zlecenie>();
 
+        // statyczne liczniki
+        private static int zrealizowane = 0;
+        private static int odrzucone = 0;
+
+        public static int GetZrealizowane() { return zrealizowane; }
+        public static int GetOdrzucone() { return odrzucone; }
 
         public void DodajProdukt(string nazwa, int ilosc)
         {
             stany[nazwa] = ilosc;
         }
+
          public int GetStan(string produkt)
         {
             //sprawdza, czy dany termin występuje w słowniku
@@ -32,12 +39,14 @@ namespace MagazynSymulacja
             return 0;
         }
 
-        public bool Wydaj(string produkt, int ilosc) {
+        //zabranie produkta z półki
+        public void Wydaj(string produkt, int ilosc) {
+
             if (GetStan(produkt) < ilosc){
-                return false;
+                throw new Exception("brak towaru " + produkt + ": potrzeba " + ilosc + ", na stanie " + GetStan(produkt));
             }
-            stany[produkt] = stany[produkt] -ilosc;
-            return true;
+            stany[produkt] -= ilosc;
+            zrealizowane++;
         }
 
         // dodaje nową dostawę do listy dostaw w drodze
@@ -109,6 +118,13 @@ namespace MagazynSymulacja
         public void ZwrocZamowienie(Zlecenie zamowienie)
         {
             zamowienia.Enqueue(zamowienie);
+        }
+
+        //orzucenie zamowienie oraz licznik
+        public void OdrzucZamowienie(Zlecenie zamowienie)
+        {
+            zamowienie.SetStatus(StatusZlecenia.Odrzucone);
+            odrzucone++;
         }
 
     }
