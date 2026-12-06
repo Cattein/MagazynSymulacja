@@ -6,6 +6,7 @@ namespace MagazynSymulacja
 {
     public class RobotKompletujacy : Robot
     {
+        private const int MaksProb = 3;
         public RobotKompletujacy() : base("PI")
         {
 
@@ -13,22 +14,38 @@ namespace MagazynSymulacja
 
         public override string Tura(Magazyn magazyn)
         {
-            //1 - pobieramy zamowienie
-            Zlecenie zamowienie = magazyn.PobierzZamowienie();
+            //1 - pobieramy zamowienie ? - mogę zawierać 0
+            Zlecenie? zamowienie = magazyn.PobierzZamowienie();
             //2 - czy nie null>
             if (zamowienie == null)
             {
-                return GetId()+ ": brak zamówień, czeka";
+                return GetId() + ": brak zamówień, czeka";
             }
-            //3 - czy można wydać produkty
-            if(magazyn.Wydaj(zamowienie.GetProdukt(),zamowienie.GetIlosc()))
-            {
-                return GetId() + ": skompletował zamówienie " + zamowienie;
-            }
-            //4- zwraca zamówienie do kolejki
-            magazyn.ZwrocZamowienie(zamowienie);
-            return GetId() + ": brak towaru dla " + zamowienie + ", odkłada na później";
 
-    }
+            try
+            {
+
+                // wydanie towaru
+                magazyn.Wydaj(zamowienie.GetProdukt(), zamowienie.GetIlosc());
+                return GetId() + ": skompletował zamówienie " + zamowienie;
+
+            }
+            catch (Exception e)
+            {
+                zamowienie.ZwiekszProby();
+
+                // po kilku próbach odrzucamy zamówienie
+                if (zamowienie.GetProby() >= MaksProb)
+                {
+                    magazyn.OdrzucZamowienie(zamowienie);
+                    return GetId() + ": ODRZUCIŁ zamówienie " + zamowienie + " (" + e.Message + ")";
+                }
+
+
+                //4- zwraca zamówienie do kolejki
+                magazyn.ZwrocZamowienie(zamowienie);
+                return GetId() + ": brak towaru dla " + zamowienie + ", odkłada na później";
+            }
+        }
     }
 }
