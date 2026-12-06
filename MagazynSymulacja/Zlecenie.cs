@@ -8,7 +8,7 @@ namespace MagazynSymulacja
     {
         private string produkt;
         private int ilosc;
-        public int turDoPrzyjazdu; // wartość jest potrzebna wyłącznie w przypadku dostaw
+        private int turDoPrzyjazdu; // wartość jest potrzebna wyłącznie w przypadku dostaw
 
 
 
