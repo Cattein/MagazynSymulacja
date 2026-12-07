@@ -10,7 +10,7 @@ namespace MagazynSymulacja
         {
         }
 
-        public override string Tura(Magazyn magazyn)
+        protected override string WykonajZadanie(Magazyn magazyn)
         {
             // pobiera dostawę z kolejki
             Zlecenie? dostawa = magazyn.PobierzDostawe();

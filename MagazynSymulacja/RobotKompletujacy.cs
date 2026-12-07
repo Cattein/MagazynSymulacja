@@ -9,10 +9,9 @@ namespace MagazynSymulacja
         private const int MaksProb = 3;
         public RobotKompletujacy() : base("PI")
         {
-
         }
 
-        public override string Tura(Magazyn magazyn)
+        protected override string WykonajZadanie(Magazyn magazyn)
         {
             //1 - pobieramy zamowienie ? - mogę zawierać 0
             Zlecenie? zamowienie = magazyn.PobierzZamowienie();

@@ -1,8 +1,10 @@
-﻿namespace MagazynSymulacja
+﻿using static MagazynSymulacja.Itrefejsy;
+
+namespace MagazynSymulacja
 {
     public class Program
     {
-        private const int LiczbaTur = 10;
+        private const int LiczbaTur = 50;
         private static readonly string[] NazwyProduktow = { "Laptop", "Monitor", "Klawiatura", "Mysz" };
 
         static void Main(string[] args)
@@ -44,6 +46,11 @@
 
                 Console.WriteLine("Magazyn:");
                 Console.WriteLine(magazyn.Raport());
+                Console.WriteLine("Roboty:");
+                foreach (IRaportowalny r in roboty)
+                {
+                    Console.WriteLine(r.Raport());
+                }
                 Console.WriteLine();
 
                 Thread.Sleep(400);
