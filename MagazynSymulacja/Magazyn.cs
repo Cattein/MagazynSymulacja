@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net.Http.Headers;
-using System.Text;
-
+﻿
 namespace MagazynSymulacja
 {
 
@@ -42,13 +38,12 @@ namespace MagazynSymulacja
         }
 
         //zabranie produkta z półki
-        public void Wydaj(string produkt, int ilosc) {
-
-            if (GetStan(produkt) < ilosc){
-                throw new Exception("brak towaru " + produkt + ": potrzeba " + ilosc + ", na stanie " + GetStan(produkt));
-            }
+        public bool TryWydaj(string produkt, int ilosc)
+        {
+            if (GetStan(produkt) < ilosc) return false;
             stany[produkt] -= ilosc;
             zrealizowane++;
+            return true;
         }
 
         // dodaje nową dostawę do listy dostaw w drodze
