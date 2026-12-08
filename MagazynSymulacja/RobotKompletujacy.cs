@@ -25,7 +25,7 @@ namespace MagazynSymulacja
             {
 
                 // wydanie towaru
-                magazyn.Wydaj(zamowienie.GetProdukt(), zamowienie.GetIlosc());
+            if (magazyn.TryWydaj(zamowienie.GetProdukt(), zamowienie.GetIlosc()))
                 zamowienie.SetStatus(StatusZlecenia.Zrealizowane);
                 return GetId() + ": skompletował zamówienie " + zamowienie;
             }
