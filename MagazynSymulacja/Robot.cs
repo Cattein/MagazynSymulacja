@@ -55,7 +55,7 @@ namespace MagazynSymulacja
             }
             if (bateria < MinBateria)
             {
-                bateria = Math.Min(bateria, MinBateria + 50);
+                bateria = Math.Min(100, bateria + 50);
                 return id + ": ładuje baterię (" + bateria + "%)";
             }
             if (Narzedzia.Szansa(SzansaAwarii))
