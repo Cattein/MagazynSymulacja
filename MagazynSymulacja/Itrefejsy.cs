@@ -1,7 +1,6 @@
 ﻿namespace MagazynSymulacja
 {
-    public interface Interfejsy
-    {
+
         public interface IRaportowalny
         {
             string Raport();
@@ -12,5 +11,4 @@
             void Napraw();
         }
 
-    }
 }

@@ -27,7 +27,7 @@ namespace MagazynSymulacja
                 // wydanie towaru
                 magazyn.Wydaj(zamowienie.GetProdukt(), zamowienie.GetIlosc());
                 zamowienie.SetStatus(StatusZlecenia.Zrealizowane);
-                return GetId() + ": brak towaru dla " + zamowienie + ", odkłada na później (próba " + zamowienie.GetProby() + ")";
+                return GetId() + ": skompletował zamówienie " + zamowienie;
             }
             catch (Exception e)
             {
