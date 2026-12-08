@@ -18,7 +18,7 @@ namespace MagazynSymulacja
             //2 - czy nie null>
             if (zamowienie == null)
             {
-                return GetId() + ": brak zamówień, czeka";
+                return GetId() + ": brak zamówień, myślę o tym, jaki jest sens życia";
             }
 
             try

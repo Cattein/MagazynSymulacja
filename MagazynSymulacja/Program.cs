@@ -18,6 +18,9 @@ namespace MagazynSymulacja
                 magazyn.DodajProdukt(nazwa, 25);
             }
 
+
+            Pracownik pracownik = new Pracownik("Marek");
+
             // polimorfizm: lista typu bazowego, w środku różne roboty
             List<Robot> roboty = new List<Robot>();
             roboty.Add(new RobotKompletujacy());
@@ -43,7 +46,9 @@ namespace MagazynSymulacja
                 {
                     Console.WriteLine("  " + robot.Tura(magazyn));
                 }
+                pracownik.Tura(roboty, magazyn);
 
+                pracownik.Tura(roboty, magazyn);
                 Console.WriteLine("Magazyn:");
                 Console.WriteLine(magazyn.Raport());
                 Console.WriteLine("Roboty:");
@@ -59,6 +64,7 @@ namespace MagazynSymulacja
             Console.WriteLine("=== PODSUMOWANIE ===");
             Console.WriteLine("Zrealizowane zamówienia: " + Magazyn.GetZrealizowane());
             Console.WriteLine("Odrzucone zamówienia:    " + Magazyn.GetOdrzucone());
+            Console.WriteLine("Naprawy robotów:         " + pracownik.GetNaprawy());
         }
 
         // losowe zamówienia klientów w każdej turze

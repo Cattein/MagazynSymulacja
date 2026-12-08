@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net.Http.Headers;
 using System.Text;
 using static MagazynSymulacja.Itrefejsy;
 
@@ -17,7 +18,8 @@ namespace MagazynSymulacja
         private Queue<Zlecenie> przybyleDostawy = new Queue<Zlecenie>();
         //zamowienie dla robotów
         private Queue<Zlecenie> zamowienia = new Queue<Zlecenie>();
-
+        //no lista z zamówieniami, które były odrzucone
+        private Queue<Zlecenie> odrzuconeZamowienia = new Queue<Zlecenie>();
         // statyczne liczniki
         private static int zrealizowane = 0;
         private static int odrzucone = 0;
@@ -125,10 +127,42 @@ namespace MagazynSymulacja
         public void OdrzucZamowienie(Zlecenie zamowienie)
         {
             zamowienie.SetStatus(StatusZlecenia.Odrzucone);
+            odrzuconeZamowienia.Enqueue(zamowienie);
             odrzucone++;
         }
+        //otrzymanie odrzuconego zamówienia
+        public Zlecenie? PobierzOdrzuconeZamowienie()
+        {
+            if (odrzuconeZamowienia.Count > 0)
+            {
+                return odrzuconeZamowienia.Dequeue();
+            }
 
+            return null;
+        }
+        // lista nazw produktów w magazynie
+        public List<string> Produkty()
+        {
+            return stany.Keys.ToList();
+        }
 
+        // czy dostawa tego produktu jest już w drodze albo czeka na rampie
+        public bool CzyDostawaWDrodze(string produkt)
+        {
+            foreach(Zlecenie d in dostawyWDrodze)
+            {
+                if (d.GetProdukt() == produkt){
+                    return true;
+                }
+            }
+            foreach (Zlecenie d in przybyleDostawy)
+            {
+                if (d.GetProdukt() == produkt){
+                    return true;
+                }
+            }
+            return false;
+        }
         // raport stanu magazynu do konsoli
         public string Raport()
         {

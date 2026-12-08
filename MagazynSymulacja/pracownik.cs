@@ -10,32 +10,57 @@ namespace MagazynSymulacja
     {
         int naprawa;
         string imie;
+        private const int ProgZapasu = 10;      // <  zamawiamy dostawę
+        private const int WielkoscDostawy = 15;
+        private const int CzasDostawy = 3;
 
-
-
-
-        public void Tura()
+        public Pracownik( string imie)
         {
-            for(int i = 0; i < Robot.GetLiczbaRobotow; i++) {
-                if (StanRobota.Zepsuty)
+            this.naprawa = 0;
+            this.imie = imie;
+        }
+        public int GetNaprawy()
+        {
+            return naprawa;
+        }
+
+        public void Tura(List<Robot> roboty, Magazyn magazyn)
+        {
+            int naprawyTura = 0;
+            for(int i = 0; i < Robot.GetLiczbaRobotow() && naprawyTura < 2; i++) {
+                if (roboty[i].CzyZepsuty())
                 {
-                    RobotNieDziała();
-                    naprawa ++;
+                    RobotNieDziała(roboty[i]);
+                    naprawyTura++;
+                    Console.WriteLine(imie + " naprawił robota " + roboty[i].GetId());
                 }
+             
                 }
-            for (int i = 0; i )
+
+            // jeśli nie było napraw, sprawdza zapasy
+            if (naprawyTura == 0) {
+                    foreach (string produkt in magazyn.Produkty())
+                    {
+                    if (magazyn.GetStan(produkt) < ProgZapasu && !magazyn.CzyDostawaWDrodze(produkt))
+                    {
+                        magazyn.ZamowDostawe(new Zlecenie(produkt, WielkoscDostawy, CzasDostawy));
+                        Console.WriteLine(imie + " zamawia dostawę: " + WielkoscDostawy + " x " + produkt
+                        + " (mało na półkach: " + magazyn.GetStan(produkt) + ")");
+
+                    }
+                }
+                
+            }
+                
         }
 
-       public void RobotNieDziała()
+       private string RobotNieDziała(Robot robot)
         {
-            
+            robot.Napraw();
+            naprawa++;
+            return imie + " naprawił robota " + robot.GetId();
         }
 
-
-        public string DodajObjekty()
-        {
-            if 
-        }
 
     }
 }
