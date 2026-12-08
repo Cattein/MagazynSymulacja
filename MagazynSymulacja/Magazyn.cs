@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using static MagazynSymulacja.Itrefejsy;
 
 namespace MagazynSymulacja
 {
 
-    public class Magazyn
+    public class Magazyn : IRaportowalny
     {
 
         //słownik - możemy wyszukać liczbę laptopów według nazwy stany["Laptop"]
