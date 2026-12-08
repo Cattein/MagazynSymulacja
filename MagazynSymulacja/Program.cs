@@ -1,4 +1,4 @@
-﻿using static MagazynSymulacja.Itrefejsy;
+﻿using static MagazynSymulacja.Interfejsy;
 
 namespace MagazynSymulacja
 {
