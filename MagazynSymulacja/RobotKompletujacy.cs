@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
+﻿
 namespace MagazynSymulacja
 {
     public class RobotKompletujacy : Robot
@@ -25,14 +22,17 @@ namespace MagazynSymulacja
             {
 
                 // wydanie towaru
-                magazyn.Wydaj(zamowienie.GetProdukt(), zamowienie.GetIlosc());
+            if (magazyn.TryWydaj(zamowienie.GetProdukt(), zamowienie.GetIlosc()))
                 zamowienie.SetStatus(StatusZlecenia.Zrealizowane);
-                return GetId() + ": brak towaru dla " + zamowienie + ", odkłada na później (próba " + zamowienie.GetProby() + ")";
+                return GetId() + ": skompletował zamówienie " + zamowienie;
             }
             catch (Exception e)
             {
-                zamowienie.ZwiekszProby();
 
+                if (!magazyn.CzyDostawaWDrodze(zamowienie.GetProdukt()))
+                {
+                    zamowienie.ZwiekszProby();
+                }
                 // po kilku próbach odrzucamy zamówienie
                 if (zamowienie.GetProby() >= MaksProb)
                 {

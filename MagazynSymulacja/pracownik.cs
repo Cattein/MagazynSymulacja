@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-
+﻿
 namespace MagazynSymulacja
 {
     public class Pracownik
@@ -27,7 +22,7 @@ namespace MagazynSymulacja
         public void Tura(List<Robot> roboty, Magazyn magazyn)
         {
             int naprawyTura = 0;
-            for(int i = 0; i < Robot.GetLiczbaRobotow() && naprawyTura < 2; i++) {
+            for(int i = 0; i < roboty.Count && naprawyTura < 2; i++) {
                 if (roboty[i].CzyZepsuty())
                 {
                     RobotNieDziała(roboty[i]);

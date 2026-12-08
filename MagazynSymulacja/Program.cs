@@ -1,6 +1,4 @@
-﻿using static MagazynSymulacja.Itrefejsy;
-
-namespace MagazynSymulacja
+﻿namespace MagazynSymulacja
 {
     public class Program
     {
@@ -48,7 +46,6 @@ namespace MagazynSymulacja
                 }
                 pracownik.Tura(roboty, magazyn);
 
-                pracownik.Tura(roboty, magazyn);
                 Console.WriteLine("Magazyn:");
                 Console.WriteLine(magazyn.Raport());
                 Console.WriteLine("Roboty:");
@@ -57,8 +54,6 @@ namespace MagazynSymulacja
                     Console.WriteLine(r.Raport());
                 }
                 Console.WriteLine();
-
-                Thread.Sleep(400);
             }
 
             Console.WriteLine("=== PODSUMOWANIE ===");
