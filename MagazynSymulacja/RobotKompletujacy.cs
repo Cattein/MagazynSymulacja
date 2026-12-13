@@ -15,7 +15,7 @@ namespace MagazynSymulacja
             //2 - czy nie null>
             if (zamowienie == null)
             {
-                return GetId() + ": brak zamówień, myślę o tym, jaki jest sens życia";
+                return "brak zamówień, myślę o tym, jaki jest sens życia";
             }
 
             try
@@ -24,7 +24,7 @@ namespace MagazynSymulacja
                 // wydanie towaru
             if (magazyn.TryWydaj(zamowienie.GetProdukt(), zamowienie.GetIlosc()))
                 zamowienie.SetStatus(StatusZlecenia.Zrealizowane);
-                return GetId() + ": skompletował zamówienie " + zamowienie;
+                return "skompletował zamówienie " + zamowienie;
             }
             catch (Exception e)
             {
@@ -37,13 +37,13 @@ namespace MagazynSymulacja
                 if (zamowienie.GetProby() >= MaksProb)
                 {
                     magazyn.OdrzucZamowienie(zamowienie);
-                    return GetId() + ": ODRZUCIŁ zamówienie " + zamowienie + " (" + e.Message + ")";
+                    return "ODRZUCIŁ zamówienie " + zamowienie + " (" + e.Message + ")";
                 }
 
 
                 //4- zwraca zamówienie do kolejki
                 magazyn.ZwrocZamowienie(zamowienie);
-                return GetId() + ": brak towaru dla " + zamowienie + ", odkłada na później";
+                return "brak towaru dla " + zamowienie + ", odkłada na później";
             }
         }
     }

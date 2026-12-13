@@ -9,6 +9,7 @@ namespace MagazynSymulacja
         private const int WielkoscDostawy = 15;
         private const int CzasDostawy = 3;
 
+        //sleep
         public Pracownik( string imie)
         {
             this.naprawa = 0;

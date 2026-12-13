@@ -15,12 +15,12 @@ namespace MagazynSymulacja
             // sprawdza czy są dostawy do rozładunku
             if (dostawa == null)
             {
-                return GetId() + ": brak dostaw do rozładunku";
+                return "brak dostaw do rozładunku";
             }
 
             // dodaje produkty do magazynu
             magazyn.Przyjmij(dostawa.GetProdukt(), dostawa.GetIlosc());
-            return GetId() + ": rozładował dostawę: " + dostawa;
+            return "rozładował dostawę: " + dostawa;
         }
     }
 }
