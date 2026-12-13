@@ -124,10 +124,7 @@
 			// generowanie nowych zamówień klientów
 			GenerujZamowienia(magazyn);
 			// aktualizacja dostaw
-			foreach (string log in magazyn.AktualizujDostawy())// można zapisać w jednej linii, ale jest to mniej czytelne
-			{
-				Console.WriteLine("  [rampa] " + log);
-			}
+			Console.Write(magazyn.AktualizujDostawy());
 			foreach (Robot robot in roboty)
 			{
 				Console.WriteLine("  " + robot.Tura(magazyn));
@@ -142,6 +139,8 @@
 			Console.WriteLine(magazyn.Raport());
 			Console.WriteLine("Roboty:");
 			foreach (IRaport r in roboty) Console.WriteLine(r.Raport());
+			Console.WriteLine("Pracownicy:");
+			foreach (IRaport p in pracownicy)Console.WriteLine(p.Raport());
 			Console.WriteLine();
 
 		}

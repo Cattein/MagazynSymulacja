@@ -1,13 +1,13 @@
 ﻿namespace MagazynSymulacja
 {
-    public class Pracownik
+    public class Pracownik :IRaport
     {
         int naprawa;
         string imie;
         private const int ProgZapasu = 10;      // <  zamawiamy dostawę
         private const int WielkoscDostawy = 15;
         private const int CzasDostawy = 3;
-        //sleep
+        private int zamowioneDostawy = 0;
         public Pracownik(string imie)
         {
             this.naprawa = 0;
@@ -37,10 +37,12 @@
                     if (magazyn.GetStan(produkt) < ProgZapasu && !magazyn.CzyDostawaWDrodze(produkt))
                     {
                         magazyn.ZamowDostawe(new Zlecenie(produkt, WielkoscDostawy, CzasDostawy));
+                        zamowioneDostawy++;
                         Console.WriteLine(imie + " zamawia dostawę: " + WielkoscDostawy + " x " + produkt
                         + " (mało na półkach: " + magazyn.GetStan(produkt) + ")");
                     }
                 }
+                if (zamowioneDostawy == 0)Console.WriteLine(imie + " gra w Minecraft");
             }
         }
         private string RobotNieDziała(Robot robot)
@@ -48,6 +50,10 @@
             robot.Napraw();
             naprawa++;
             return imie + " naprawił robota " + robot.GetId();
+        }
+        public string Raport()
+        {
+            return "  " + imie.PadRight(8) + " naprawy: " + naprawa + ", zamówione dostawy: " + zamowioneDostawy;
         }
     }
 }

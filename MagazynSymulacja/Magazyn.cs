@@ -46,8 +46,9 @@
             dostawyWDrodze.Add(dostawa);
         }
         // aktualizuje dostawy podczas każdej tury
-        public List<string> AktualizujDostawy()
+        public string AktualizujDostawy()
         {
+            string wynik = "";
             // tworzy listę komunikatów do CW
             List<string> logi = new List<string>();
             // sprawdza dostawy od końca listy
@@ -60,11 +61,11 @@
                 {
                     // przenosi dostawę do kolejki przybyłych
                     dostawyWDrodze.RemoveAt(i);
-                    przybyleDostawy.Enqueue(dostawa);
-                    logi.Add("Ciężarówka przyjechała na rampę: " + dostawa);
+                    przybyleDostawy.Enqueue(dostawa); //Enqueue - dodaje nowy element na koniec kolejki.
+                    wynik += "  [rampa] Ciężarówka przyjechała na rampę: " + dostawa + Environment.NewLine;
                 }
             }
-            return logi;
+            return wynik;
         }
         // pobiera dostawę z kolejki ? = zwraca albo dostawę, albo wartość null, jeśli kolejka jest pusta.
         public Zlecenie? PobierzDostawe()
@@ -143,14 +144,15 @@
         public string Raport()
         {
             List<string> linie = new List<string>();
-            foreach (KeyValuePair<string, int> para in stany)
+            // dodanie aktualnego stanu każdego produktu
+            foreach (KeyValuePair<string, int> para in stany) //KeyValuePair -  pobieranie nazwy produktu (Key) i jego ilości (Value) ze słownika
             {
-                linie.Add("  " + para.Key.PadRight(12) + " " + " " + para.Value + " szt.");
+                linie.Add("  " + para.Key.PadRight(12) + " " + " " + para.Value + " szt.");//uzupelnienie spacjami, aby wyrównać raport
             }
-            linie.Add("  Zamówienia w kolejce: " + zamowienia.Count
-                + ", dostawy na rampie: " + przybyleDostawy.Count
+            linie.Add("  Zamówienia w kolejce: " + zamowienia.Count + ", dostawy na rampie: " + przybyleDostawy.Count
                 + ", w drodze: " + dostawyWDrodze.Count);
-            return string.Join(Environment.NewLine, linie);
+            return string.Join(Environment.NewLine, linie);// połączenie linii raportu w jeden tekst
+            //Environment.NewLine - zamiast przecinków każdy wiersz będzie zaczynał się od nowego wiersza
         }
     }
 }
