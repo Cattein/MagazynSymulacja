@@ -13,8 +13,8 @@
         //no lista z zamówieniami, które były odrzucone
         private Queue<Zlecenie> odrzuconeZamowienia = new Queue<Zlecenie>();
         // statyczne liczniki
-        private static int zrealizowane = 0;
-        private static int odrzucone = 0;
+        private int zrealizowane = 0;
+        private int odrzucone = 0;
         public int GetZrealizowane() { return zrealizowane; }
         public int GetOdrzucone() { return odrzucone; }
         public void DodajProdukt(string nazwa, int ilosc)
@@ -49,8 +49,6 @@
         public string AktualizujDostawy()
         {
             string wynik = "";
-            // tworzy listę komunikatów do CW
-            List<string> logi = new List<string>();
             // sprawdza dostawy od końca listy
             for (int i = dostawyWDrodze.Count - 1; i >= 0; i--)
             {

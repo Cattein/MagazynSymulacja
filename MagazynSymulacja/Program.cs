@@ -2,23 +2,21 @@
 {
 	public class Program
 	{
-		private const int LiczbaTur = 50;
 		private static string[] NazwyProduktow = { "Laptop", "Monitor", "Klawiatura", "Mysz" };
 		private static string[] ImionaPracownikow = { "Marek", "Jan", "Piotr", "Adam", "Kamil", "Pawel", "Michal", "Filip" };
 		static void Main(string[] args)
 		{
 			Console.OutputEncoding = System.Text.Encoding.UTF8;// żeby w konsoli były polskie litery
-			// wybór konfiguracji symulacji
+															   // wybór konfiguracji symulacji
 			Ustawienia ustawienia = WybierzUstawienia();
 			// utworzenie magazynu
 			Magazyn magazyn = UtworzMagazyn();
 			// utworzenie pracowników i robotów
 			List<Pracownik> pracownicy = UtworzPracownikow(ustawienia.Pracownicy);
 			List<Robot> roboty = UtworzRoboty(ustawienia);
-
 			Console.WriteLine("\n=== SYMULACJA AUTOMATYCZNEGO MAGAZYNU ===");
 			Console.WriteLine("Konfiguracja: " + ustawienia.Nazwa);
-			Console.WriteLine("Liczba robotów: " + Robot.GetLiczbaRobotow()+ ", liczba tur: " + ustawienia.Tury);
+			Console.WriteLine("Liczba robotów: " + Robot.GetLiczbaRobotow() + ", liczba tur: " + ustawienia.Tury);
 			Console.WriteLine();
 			for (int tura = 1; tura <= ustawienia.Tury; tura++)
 			{
@@ -27,8 +25,6 @@
 			}
 			WypiszPodsumowanie(magazyn, pracownicy);
 		}
-
-
 		// wybór konfiguracji symulacji
 		private static Ustawienia WybierzUstawienia()
 		{
@@ -43,7 +39,6 @@
 			{
 				case "1":
 					return new Ustawienia();
-
 				case "2":
 					return new Ustawienia
 					{
@@ -57,7 +52,6 @@
 						Nazwa = "Dużo pracowników",
 						Pracownicy = 5,
 					};
-
 				case "4":
 					return new Ustawienia
 					{
@@ -67,8 +61,6 @@
 						Pracownicy = WczytajLiczbe("Liczba pracowników", 0, 8),
 						Tury = WczytajLiczbe("Liczba tur", 1, 500)
 					};
-
-
 				default:
 					Console.WriteLine("Nieprawidłowy wybór. Wybrano konfigurację standardową");
 					return new Ustawienia();
@@ -84,7 +76,6 @@
 				{
 					liczba = int.Parse(Console.ReadLine()); //Parse - zmiana na int
 					if (liczba >= min && liczba <= max) return liczba;
-
 					Console.WriteLine("Liczba poza zakresem.");
 				}
 				catch
@@ -125,7 +116,6 @@
 			}
 			return pracownicy;
 		}
-
 		private static void WykonajTure(int tura, Magazyn magazyn, List<Robot> roboty, List<Pracownik> pracownicy)
 		{
 			Console.WriteLine("--- Tura " + tura + " ---");
@@ -148,15 +138,12 @@
 			Console.WriteLine("Roboty:");
 			foreach (IRaport r in roboty) Console.WriteLine(r.Raport());
 			Console.WriteLine("Pracownicy:");
-			foreach (IRaport p in pracownicy)Console.WriteLine(p.Raport());
+			foreach (IRaport p in pracownicy) Console.WriteLine(p.Raport());
 			Console.WriteLine();
-
 		}
-
 		// losowe zamówienia klientów w każdej turze
 		private static void GenerujZamowienia(Magazyn magazyn)
 		{
-
 			int ile = Narzedzia.Rng.Next(0, 4);   // 0-3 zamówienia na turę
 			for (int i = 0; i < ile; i++)
 			{
@@ -170,12 +157,11 @@
 		private static void WypiszPodsumowanie(Magazyn magazyn, List<Pracownik> pracownicy)
 		{
 			int naprawy = 0;
-			foreach (Pracownik pracownik in pracownicy)naprawy += pracownik.GetNaprawy();
+			foreach (Pracownik pracownik in pracownicy) naprawy += pracownik.GetNaprawy();
 			Console.WriteLine("\n=== PODSUMOWANIE ===");
 			Console.WriteLine("Zrealizowane zamówienia: " + magazyn.GetZrealizowane());
 			Console.WriteLine("Odrzucone zamówienia:    " + magazyn.GetOdrzucone());
 			Console.WriteLine("Naprawy robotów:         " + naprawy);
 		}
-
 	}
 }

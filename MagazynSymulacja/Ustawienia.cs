@@ -9,4 +9,3 @@
         public int Tury { get; set; } = 50;
     }
 }
-

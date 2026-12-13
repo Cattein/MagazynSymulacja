@@ -1,6 +1,6 @@
 ﻿namespace MagazynSymulacja
 {
-    public class Pracownik :IRaport
+    public class Pracownik : IRaport
     {
         int naprawa;
         string imie;
@@ -42,7 +42,6 @@
                         Console.WriteLine(imie + " zamawia dostawę: " + WielkoscDostawy + " x " + produkt
                         + " (mało na półkach: " + magazyn.GetStan(produkt) + ")");
                         cosZamowil = true;
-
                     }
                 }
                 if (!cosZamowil) Console.WriteLine(imie + " gra w Minecraft");

@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-namespace MagazynSymulacja
+﻿namespace MagazynSymulacja
 {
 	public class Zlecenie
 	{
@@ -11,7 +8,7 @@ namespace MagazynSymulacja
 		private StatusZlecenia status = StatusZlecenia.Oczekuje;
 		private int proby;   // ile razy robot próbował zrealizować zamówienie
 							 //konstruktor dla dostaw
-		//konstruktor do dostaw
+							 //konstruktor do dostaw
 		public Zlecenie(string podanyProdukt, int podanaIlosc, int turDoPrzyjazdu)
 		{
 			if (podanaIlosc < 1)
@@ -23,7 +20,7 @@ namespace MagazynSymulacja
 			this.turDoPrzyjazdu = turDoPrzyjazdu;
 		}
 		//konstruktor dla zamowień klientów - wywołaj pierwszy konstruktor tej samej klasy i przekaż mu trzy parametry.
-		public Zlecenie(string produkt, int ilosc) : this(produkt, ilosc, 0) 
+		public Zlecenie(string produkt, int ilosc) : this(produkt, ilosc, 0)
 		{
 		}
 		public int GetProby() { return proby; }
