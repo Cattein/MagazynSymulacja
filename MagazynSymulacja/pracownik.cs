@@ -8,7 +8,7 @@
         private const int WielkoscDostawy = 15;
         private const int CzasDostawy = 3;
         //sleep
-        public Pracownik( string imie)
+        public Pracownik(string imie)
         {
             this.naprawa = 0;
             this.imie = imie;
@@ -20,18 +20,20 @@
         public void Tura(List<Robot> roboty, Magazyn magazyn)
         {
             int naprawyTura = 0;
-            for(int i = 0; i < roboty.Count && naprawyTura < 2; i++) {
+            for (int i = 0; i < roboty.Count && naprawyTura < 2; i++)
+            {
                 if (roboty[i].CzyZepsuty())
                 {
                     RobotNieDziała(roboty[i]);
                     naprawyTura++;
                     Console.WriteLine(imie + " naprawił robota " + roboty[i].GetId());
                 }
-                }
+            }
             // jeśli nie było napraw, sprawdza zapasy
-            if (naprawyTura == 0) {
-                    foreach (string produkt in magazyn.Produkty())
-                    {
+            if (naprawyTura == 0)
+            {
+                foreach (string produkt in magazyn.Produkty())
+                {
                     if (magazyn.GetStan(produkt) < ProgZapasu && !magazyn.CzyDostawaWDrodze(produkt))
                     {
                         magazyn.ZamowDostawe(new Zlecenie(produkt, WielkoscDostawy, CzasDostawy));
@@ -41,7 +43,7 @@
                 }
             }
         }
-       private string RobotNieDziała(Robot robot)
+        private string RobotNieDziała(Robot robot)
         {
             robot.Napraw();
             naprawa++;

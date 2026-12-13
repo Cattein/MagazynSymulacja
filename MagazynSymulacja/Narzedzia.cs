@@ -13,5 +13,6 @@ namespace MagazynSymulacja
             return Rng.NextDouble() < prawdopodobienstwo;
         }
         // Ctrl+K, Ctrl+D — wyrównanie kodu
+        // Ctrl+H -> ^\s*\r?\n -> .* -> Replace All - usunąć zbędne puste wiersze
     }
 }

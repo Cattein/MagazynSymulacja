@@ -15,13 +15,13 @@
         // statyczne liczniki
         private static int zrealizowane = 0;
         private static int odrzucone = 0;
-        public static int GetZrealizowane() { return zrealizowane; }
-        public static int GetOdrzucone() { return odrzucone; }
+        public int GetZrealizowane() { return zrealizowane; }
+        public int GetOdrzucone() { return odrzucone; }
         public void DodajProdukt(string nazwa, int ilosc)
         {
             stany[nazwa] = ilosc;
         }
-         public int GetStan(string produkt)
+        public int GetStan(string produkt)
         {
             //sprawdza, czy dany termin występuje w słowniku
             if (stany.ContainsKey(produkt))
@@ -123,15 +123,17 @@
         // czy dostawa tego produktu jest już w drodze albo czeka na rampie
         public bool CzyDostawaWDrodze(string produkt)
         {
-            foreach(Zlecenie d in dostawyWDrodze)
+            foreach (Zlecenie d in dostawyWDrodze)
             {
-                if (d.GetProdukt() == produkt){
+                if (d.GetProdukt() == produkt)
+                {
                     return true;
                 }
             }
             foreach (Zlecenie d in przybyleDostawy)
             {
-                if (d.GetProdukt() == produkt){
+                if (d.GetProdukt() == produkt)
+                {
                     return true;
                 }
             }
@@ -143,7 +145,7 @@
             List<string> linie = new List<string>();
             foreach (KeyValuePair<string, int> para in stany)
             {
-                linie.Add("  " + para.Key.PadRight(12) + " "  + " " + para.Value + " szt.");
+                linie.Add("  " + para.Key.PadRight(12) + " " + " " + para.Value + " szt.");
             }
             linie.Add("  Zamówienia w kolejce: " + zamowienia.Count
                 + ", dostawy na rampie: " + przybyleDostawy.Count
