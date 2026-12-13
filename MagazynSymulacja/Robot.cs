@@ -1,8 +1,6 @@
-﻿
-
-namespace MagazynSymulacja
+﻿namespace MagazynSymulacja
 {
-    public abstract class Robot : INaprawialny, IRaportowalny
+    public abstract class Robot : INaprawa, IRaport
     {
         private static int licznik = 0;
         private string id;
@@ -10,7 +8,6 @@ namespace MagazynSymulacja
         private const int MinBateria = 15;
         private int bateria;
         private StanRobota stan;
-
         protected Robot(string prefiks)
         {
             licznik++;
@@ -18,12 +15,10 @@ namespace MagazynSymulacja
             this.bateria = 100;
             this.stan = StanRobota.Sprawny;
         }
-
         public string GetId()
         {
             return id;
         }
-
         public static int GetLiczbaRobotow()
         {
             return licznik;
@@ -37,11 +32,7 @@ namespace MagazynSymulacja
             stan = StanRobota.Sprawny;
             bateria = 100;
         }
-
-
         protected abstract string WykonajZadanie(Magazyn magazyn);
-
-
         // wspólna logika tury: awaria -> ładowanie -> praca
         public string Tura(Magazyn magazyn)
         {
@@ -58,10 +49,8 @@ namespace MagazynSymulacja
             {
                 stan = StanRobota.Zepsuty;
                 return id + ": awaria robota";
-
             }
             bateria -= 10;
-
             try
             {
                 return id + ": " + WykonajZadanie(magazyn);
@@ -73,11 +62,9 @@ namespace MagazynSymulacja
                 }
             }
         }
-
         public string Raport()
         {
             string opis;
-
             switch (stan)
             {
                 case StanRobota.Zepsuty:
@@ -86,14 +73,11 @@ namespace MagazynSymulacja
                 case StanRobota.Sprawny:
                     opis = "Oki-doki:)";
                     break;
-
                 default:
                     opis = "Nieznany stan";
                     break;
             }
             return "  " + id.PadRight(8) + " bateria " + " " + bateria + "%  " + opis;
-
         }
-
     }
 }
