@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MagazynSymulacja
+﻿namespace MagazynSymulacja
 {
-    internal class IRaportowalny
+    public interface IRaport
     {
+        string Raport();
     }
 }

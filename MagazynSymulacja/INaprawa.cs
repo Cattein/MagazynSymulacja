@@ -1,14 +1,8 @@
 ﻿namespace MagazynSymulacja
 {
-
-        public interface IRaportowalny
-        {
-            string Raport();
-        }
-        public interface INaprawialny
-        {
-            bool CzyZepsuty();
-            void Napraw();
-        }
-
+    public interface INaprawa
+    {
+        bool CzyZepsuty();
+        void Napraw();
+    }
 }

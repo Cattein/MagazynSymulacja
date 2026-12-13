@@ -1,10 +1,7 @@
-﻿
-namespace MagazynSymulacja
+﻿namespace MagazynSymulacja
 {
-
-    public class Magazyn : IRaportowalny
+    public class Magazyn : IRaport
     {
-
         //słownik - możemy wyszukać liczbę laptopów według nazwy stany["Laptop"]
         private Dictionary<string, int> stany = new Dictionary<string, int>();
         // dostawy które są jeszcze w drodze
@@ -18,15 +15,12 @@ namespace MagazynSymulacja
         // statyczne liczniki
         private static int zrealizowane = 0;
         private static int odrzucone = 0;
-
         public static int GetZrealizowane() { return zrealizowane; }
         public static int GetOdrzucone() { return odrzucone; }
-
         public void DodajProdukt(string nazwa, int ilosc)
         {
             stany[nazwa] = ilosc;
         }
-
          public int GetStan(string produkt)
         {
             //sprawdza, czy dany termin występuje w słowniku
@@ -36,35 +30,31 @@ namespace MagazynSymulacja
             }
             return 0;
         }
-
         //zabranie produkta z półki
-        public bool TryWydaj(string produkt, int ilosc)
+        public void Wydaj(string produkt, int ilosc)
         {
-            if (GetStan(produkt) < ilosc) return false;
+            if (GetStan(produkt) < ilosc)
+            {
+                throw new Exception("Brak towaru: " + produkt);
+            }
             stany[produkt] -= ilosc;
             zrealizowane++;
-            return true;
         }
-
         // dodaje nową dostawę do listy dostaw w drodze
         public void ZamowDostawe(Zlecenie dostawa)
         {
             dostawyWDrodze.Add(dostawa);
         }
-
-
         // aktualizuje dostawy podczas każdej tury
         public List<string> AktualizujDostawy()
         {
             // tworzy listę komunikatów do CW
             List<string> logi = new List<string>();
-
             // sprawdza dostawy od końca listy
             for (int i = dostawyWDrodze.Count - 1; i >= 0; i--)
             {
                 Zlecenie dostawa = dostawyWDrodze[i];
                 dostawa.OdliczTure();
-
                 // sprawdza czy dostawa dotarła
                 if (dostawa.CzyPrzyjechalo())
                 {
@@ -75,9 +65,7 @@ namespace MagazynSymulacja
                 }
             }
             return logi;
-
         }
-
         // pobiera dostawę z kolejki ? = zwraca albo dostawę, albo wartość null, jeśli kolejka jest pusta.
         public Zlecenie? PobierzDostawe()
         {
@@ -85,22 +73,18 @@ namespace MagazynSymulacja
             {
                 return przybyleDostawy.Dequeue();
             }
-
             return null;
         }
-
         // zwiększa stan produktu po przyjęciu dostawy
         public void Przyjmij(string produkt, int ilosc)
         {
             stany[produkt] = GetStan(produkt) + ilosc;
         }
-
         // dodaje zamówienie do kolejki
         public void ZlozZamowienie(Zlecenie zamowienie)
         {
             zamowienia.Enqueue(zamowienie);
         }
-
         // pobiera pierwsze zamówienie z kolejki
         public Zlecenie? PobierzZamowienie()
         {
@@ -110,13 +94,11 @@ namespace MagazynSymulacja
             }
             return null;
         }
-
         // dodaje ponownie zamówienie do kolejki(jeśli robot nie zdołał zrealizować zamówienia)
         public void ZwrocZamowienie(Zlecenie zamowienie)
         {
             zamowienia.Enqueue(zamowienie);
         }
-
         //orzucenie zamowienie oraz licznik
         public void OdrzucZamowienie(Zlecenie zamowienie)
         {
@@ -131,7 +113,6 @@ namespace MagazynSymulacja
             {
                 return odrzuconeZamowienia.Dequeue();
             }
-
             return null;
         }
         // lista nazw produktów w magazynie
@@ -139,7 +120,6 @@ namespace MagazynSymulacja
         {
             return stany.Keys.ToList();
         }
-
         // czy dostawa tego produktu jest już w drodze albo czeka na rampie
         public bool CzyDostawaWDrodze(string produkt)
         {
@@ -170,6 +150,5 @@ namespace MagazynSymulacja
                 + ", w drodze: " + dostawyWDrodze.Count);
             return string.Join(Environment.NewLine, linie);
         }
-
     }
 }

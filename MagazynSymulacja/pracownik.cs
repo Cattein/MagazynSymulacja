@@ -1,5 +1,4 @@
-﻿
-namespace MagazynSymulacja
+﻿namespace MagazynSymulacja
 {
     public class Pracownik
     {
@@ -8,7 +7,6 @@ namespace MagazynSymulacja
         private const int ProgZapasu = 10;      // <  zamawiamy dostawę
         private const int WielkoscDostawy = 15;
         private const int CzasDostawy = 3;
-
         //sleep
         public Pracownik( string imie)
         {
@@ -19,7 +17,6 @@ namespace MagazynSymulacja
         {
             return naprawa;
         }
-
         public void Tura(List<Robot> roboty, Magazyn magazyn)
         {
             int naprawyTura = 0;
@@ -30,9 +27,7 @@ namespace MagazynSymulacja
                     naprawyTura++;
                     Console.WriteLine(imie + " naprawił robota " + roboty[i].GetId());
                 }
-             
                 }
-
             // jeśli nie było napraw, sprawdza zapasy
             if (naprawyTura == 0) {
                     foreach (string produkt in magazyn.Produkty())
@@ -42,21 +37,15 @@ namespace MagazynSymulacja
                         magazyn.ZamowDostawe(new Zlecenie(produkt, WielkoscDostawy, CzasDostawy));
                         Console.WriteLine(imie + " zamawia dostawę: " + WielkoscDostawy + " x " + produkt
                         + " (mało na półkach: " + magazyn.GetStan(produkt) + ")");
-
                     }
                 }
-                
             }
-                
         }
-
        private string RobotNieDziała(Robot robot)
         {
             robot.Napraw();
             naprawa++;
             return imie + " naprawił robota " + robot.GetId();
         }
-
-
     }
 }
