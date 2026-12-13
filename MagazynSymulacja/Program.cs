@@ -59,30 +59,38 @@
 					};
 
 				case "4":
-					int liczba1, liczba2, liczba3, liczba4;
-
-					Console.WriteLine("Roboty kompletujące");
-					liczba1 = int.Parse(Console.ReadLine());
-					Console.WriteLine("Roboty uzupełniające");
-					liczba2 = int.Parse(Console.ReadLine());
-					Console.WriteLine("Liczba pracowników");
-					liczba3 = int.Parse(Console.ReadLine());
-					Console.WriteLine("Liczba tur symulacji");
-					liczba4 = int.Parse(Console.ReadLine());
-
 					return new Ustawienia
 					{
 						Nazwa = "Własna konfiguracja",
-						Kompletujace = liczba1,
-						Uzupelniajace = liczba2,
-						Pracownicy = liczba3,
-						Tury = liczba4
+						Kompletujace = WczytajLiczbe("Roboty kompletujące", 0, 20),
+						Uzupelniajace = WczytajLiczbe("Roboty uzupełniające", 0, 20),
+						Pracownicy = WczytajLiczbe("Liczba pracowników", 0, 8),
+						Tury = WczytajLiczbe("Liczba tur", 1, 500)
 					};
 
 
 				default:
 					Console.WriteLine("Nieprawidłowy wybór. Wybrano konfigurację standardową");
 					return new Ustawienia();
+			}
+		}
+		private static int WczytajLiczbe(string opis, int min, int max)
+		{
+			int liczba;
+			while (true)
+			{
+				Console.Write(opis + " (" + min + "-" + max + "): ");
+				try
+				{
+					liczba = int.Parse(Console.ReadLine()); //Parse - zmiana na int
+					if (liczba >= min && liczba <= max) return liczba;
+
+					Console.WriteLine("Liczba poza zakresem.");
+				}
+				catch
+				{
+					Console.WriteLine("Podaj poprawną liczbę.");
+				}
 			}
 		}
 		private static Magazyn UtworzMagazyn()
@@ -153,7 +161,7 @@
 			for (int i = 0; i < ile; i++)
 			{
 				string produkt = NazwyProduktow[Narzedzia.Rng.Next(NazwyProduktow.Length)];
-				int ilosc = Narzedzia.Rng.Next(1, 20);   // 1-6 sztuk
+				int ilosc = Narzedzia.Rng.Next(1, 7);   // 1-6 sztuk
 				Zlecenie zamowienie = new Zlecenie(produkt, ilosc);
 				magazyn.ZlozZamowienie(zamowienie);
 				Console.WriteLine("  [klient] nowe zamówienie: " + zamowienie);

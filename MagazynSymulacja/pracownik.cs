@@ -32,6 +32,7 @@
             // jeśli nie było napraw, sprawdza zapasy
             if (naprawyTura == 0)
             {
+                bool cosZamowil = false;
                 foreach (string produkt in magazyn.Produkty())
                 {
                     if (magazyn.GetStan(produkt) < ProgZapasu && !magazyn.CzyDostawaWDrodze(produkt))
@@ -40,9 +41,11 @@
                         zamowioneDostawy++;
                         Console.WriteLine(imie + " zamawia dostawę: " + WielkoscDostawy + " x " + produkt
                         + " (mało na półkach: " + magazyn.GetStan(produkt) + ")");
+                        cosZamowil = true;
+
                     }
                 }
-                if (zamowioneDostawy == 0)Console.WriteLine(imie + " gra w Minecraft");
+                if (!cosZamowil) Console.WriteLine(imie + " gra w Minecraft");
             }
         }
         private string RobotNieDziała(Robot robot)
